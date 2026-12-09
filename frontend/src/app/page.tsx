@@ -2,6 +2,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProductHuntBadge from "@/components/ProductHuntBadge";
+import MoreFromMaker from "@/components/MoreFromMaker";
 
 const features = [
   {
@@ -300,7 +301,7 @@ export default function HomePage() {
           <div className="text-5xl font-extrabold mb-2 text-[var(--relay-text)]">Free</div>
           <p className="text-[var(--relay-text-dim)] text-sm mb-8 uppercase tracking-wider font-medium">no credit card required</p>
           <ul className="space-y-3 mb-10 text-left max-w-xs mx-auto">
-            {["Up to 20 email aliases", "Unlimited forwarding", "Custom alias names", "Enable/disable anytime", "Privacy dashboard & analytics", "No ads, no tracking"].map((item) => (
+            {["Up to 20 email aliases", "Unlimited forwarding", "Custom alias names", "Enable/disable anytime", "Privacy dashboard & analytics", "No third-party ads, no tracking"].map((item) => (
               <li key={item} className="text-[var(--relay-text-muted)] text-sm flex items-start gap-3">
                 <svg className="w-4 h-4 text-[var(--relay-primary)] mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" /></svg>
                 {item}
@@ -325,7 +326,7 @@ export default function HomePage() {
             { q: "Is my real email address truly hidden?", a: "Yes. Services only see your alias. Your real email is never exposed — it's stored securely and only used for forwarding." },
             { q: "Can I reply to forwarded emails?", a: "The Reply-To header is set to the original sender, so hitting reply goes directly to them." },
             { q: "What happens when I disable an alias?", a: "Emails sent to that alias are silently rejected. The sender gets a bounce. No emails reach your inbox." },
-            { q: "How many aliases can I create?", a: "Every account gets up to 20 email aliases — completely free, no ads, no tracking." },
+            { q: "How many aliases can I create?", a: "Every account gets up to 20 email aliases — completely free, no third-party ads, no tracking." },
             { q: "Which email providers work?", a: "All of them. Gmail, Outlook, Yahoo, ProtonMail, iCloud — any email address can receive forwarded emails." },
           ].map((faq) => (
             <div key={faq.q} className="glass-card p-6 rounded-xl">
@@ -352,6 +353,9 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+
+      {/* House promos for the maker's other projects (static links, no tracking) */}
+      <MoreFromMaker />
 
       <Footer />
 
