@@ -6,6 +6,7 @@ import DashboardSidebar from "@/components/DashboardSidebar";
 import DashboardTopBar from "@/components/DashboardTopBar";
 import MobileNav from "@/components/MobileNav";
 import Toast from "@/components/Toast";
+import DashboardPromoCard from "@/components/DashboardPromoCard";
 
 function DashboardContent({ children }: { children: React.ReactNode }) {
   const { user, isDemo, bounceCount, toasts, handleLogout } = useDashboard();
@@ -41,6 +42,7 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
         {/* Page content */}
         <main className="flex-1 p-4 md:p-10 pb-28 md:pb-10 text-base">
           {children}
+          <DashboardPromoCard />
         </main>
       </div>
 
