@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import AliasItem from "@/components/AliasItem";
 import CreateAliasModal from "@/components/CreateAliasModal";
 import DestinationsPanel from "@/components/DestinationsPanel";
+import AppSpotlightModal, { shouldShowAppSpotlight } from "@/components/AppSpotlightModal";
 import Toast from "@/components/Toast";
 import { useDashboard } from "@/lib/DashboardContext";
 import {
@@ -36,6 +37,7 @@ export default function DashboardPage() {
   const [aliases, setAliases] = useState<Alias[]>([]);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [destinationsAlias, setDestinationsAlias] = useState<{ id: string; address: string } | null>(null);
+  const [spotlightAddress, setSpotlightAddress] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | "active" | "inactive">("all");
@@ -94,6 +96,16 @@ export default function DashboardPage() {
     }
   }, [aliases, user]);
 
+  // After a new alias: show the app spotlight (it confirms the address itself),
+  // or a plain toast if the user opted out of the spotlight.
+  const announceCreated = (address: string) => {
+    if (shouldShowAppSpotlight()) {
+      setSpotlightAddress(address);
+    } else {
+      showToast(`Alias created: ${address}`, "success");
+    }
+  };
+
   const handleCreateAlias = async (label: string, customAlias?: string, notes?: string, category?: string, expiresInDays?: number, maxEmails?: number) => {
     if (aliases.length >= currentLimit) {
       showToast(`Maximum limit reached (${currentLimit} aliases).`, "error");
@@ -110,7 +122,7 @@ export default function DashboardPage() {
           const data = await api.createAlias(label, token, customAlias, notes, category, expiresInDays, maxEmails);
           setAliases((prev) => [data.alias, ...prev]);
           setShowCreateModal(false);
-          showToast(`Alias created: ${data.alias.address}`, "success");
+          announceCreated(data.alias.address);
           return;
         } catch (err) {
           if (err instanceof api.ApiError) {
@@ -147,7 +159,7 @@ export default function DashboardPage() {
 
     setAliases((prev) => [newAlias, ...prev]);
     setShowCreateModal(false);
-    showToast(`Alias created: ${address}`, "success");
+    announceCreated(address);
   };
 
   const handleToggleAlias = async (id: string) => {
@@ -513,6 +525,15 @@ export default function DashboardPage() {
           domain={DOMAIN}
           onCreate={handleCreateAlias}
           onClose={() => setShowCreateModal(false)}
+        />
+      )}
+
+      {/* "Alias created" prompt with the maker's other apps */}
+      {spotlightAddress && (
+        <AppSpotlightModal
+          address={spotlightAddress}
+          onCopy={handleCopyAlias}
+          onClose={() => setSpotlightAddress(null)}
         />
       )}
 
