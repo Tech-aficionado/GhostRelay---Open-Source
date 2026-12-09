@@ -53,9 +53,9 @@ export default function DashboardPromoCard() {
   return (
     <aside
       aria-label="From the maker of GhostRelay"
-      className="mt-10 glass-card rounded-xl p-4 flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-3 border border-[var(--relay-border)]"
+      className="mt-10 glass-card rounded-2xl p-4 flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-3 border border-[var(--relay-border)]"
     >
-      <div className="hidden sm:flex w-10 h-10 shrink-0 rounded-lg bg-[var(--relay-primary)]/8 border border-[var(--relay-primary)]/15 items-center justify-center text-[var(--relay-primary)]">
+      <div className="hidden sm:flex w-10 h-10 shrink-0 icon-tile">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d={promo.icon} />
         </svg>
@@ -76,7 +76,7 @@ export default function DashboardPromoCard() {
         href={promoHref(promo.baseUrl, "dashboard", promo.id)}
         target="_blank"
         rel="noopener noreferrer"
-        className="order-3 sm:order-none shrink-0 text-xs font-semibold text-[var(--relay-primary)] border border-[var(--relay-primary)]/30 hover:bg-[var(--relay-primary)]/10 px-3 py-2 rounded-lg transition-smooth whitespace-nowrap"
+        className="order-3 sm:order-none shrink-0 text-xs font-semibold text-[var(--relay-primary)] border border-[var(--relay-primary)]/30 hover:bg-[var(--relay-primary)]/10 px-3.5 py-2 rounded-xl transition-smooth whitespace-nowrap"
       >
         {promo.platform === "Android" ? "Get on Play" : "Open"}
         <span className="sr-only"> {promo.name} (opens in a new tab)</span>
