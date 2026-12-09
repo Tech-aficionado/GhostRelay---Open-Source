@@ -566,3 +566,21 @@ input:focus, textarea:focus, select:focus {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Stage behind app screenshots in house promos */
+.promo-stage {
+  background-color: var(--relay-bg);
+  background-image:
+    radial-gradient(at 20% 0%, color-mix(in srgb, var(--relay-primary) 28%, transparent) 0, transparent 60%),
+    radial-gradient(at 90% 100%, color-mix(in srgb, var(--relay-accent) 16%, transparent) 0, transparent 55%);
+}
+
+.promo-device {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tailwind v4 centers with the separate `translate` property, so this
+   `transform` lift composes with it instead of overriding the centering. */
+.group:hover .promo-device {
+  transform: translateY(-6px);
+}
