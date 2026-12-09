@@ -317,16 +317,18 @@ export default function DashboardPage() {
         <div className="flex gap-2 flex-wrap">
           <button
             onClick={handleExportPDF}
-            className="border border-[var(--relay-border)] hover:border-[var(--relay-primary)]/30 text-[var(--relay-text-muted)] hover:text-[var(--relay-primary)] font-medium px-4 py-2.5 rounded-lg transition-smooth text-sm"
+            className="inline-flex items-center gap-2 border border-[var(--relay-border)] hover:border-[var(--relay-primary)]/30 text-[var(--relay-text-muted)] hover:text-[var(--relay-primary)] font-medium px-4 py-2.5 rounded-xl transition-smooth text-sm"
             title="Export aliases as PDF"
           >
-            ↓ Export
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+            Export
           </button>
           <button
             onClick={() => setShowCreateModal(true)}
-            className="bg-[var(--relay-primary)] hover:bg-[var(--relay-primary-hover)] text-white font-semibold px-5 py-2.5 rounded-lg transition-smooth btn-glow text-sm"
+            className="inline-flex items-center gap-1.5 bg-[var(--relay-primary)] hover:bg-[var(--relay-primary-hover)] text-white font-semibold px-5 py-2.5 rounded-xl transition-smooth btn-glow text-sm"
           >
-            + New Alias
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+            New Alias
           </button>
         </div>
       </div>
@@ -334,7 +336,7 @@ export default function DashboardPage() {
       {/* Stats */}
       <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-6">
         {/* Total + usage */}
-        <div className="glass-card p-3.5 sm:p-5 rounded-xl">
+        <div className="glass-card p-3.5 sm:p-5 rounded-2xl">
           <div className="flex items-center justify-between mb-2 sm:mb-3">
             <span className="text-[10px] sm:text-xs text-[var(--relay-text-dim)] uppercase tracking-wider font-medium">Total</span>
             <div className="w-7 h-7 rounded-lg bg-[var(--relay-primary)]/10 flex items-center justify-center text-[var(--relay-primary)] shrink-0">
@@ -352,7 +354,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Active */}
-        <div className="glass-card p-3.5 sm:p-5 rounded-xl">
+        <div className="glass-card p-3.5 sm:p-5 rounded-2xl">
           <div className="flex items-center justify-between mb-2 sm:mb-3">
             <span className="text-[10px] sm:text-xs text-[var(--relay-text-dim)] uppercase tracking-wider font-medium">Active</span>
             <div className="w-7 h-7 rounded-lg bg-[var(--relay-success)]/10 flex items-center justify-center text-[var(--relay-success)] shrink-0">
@@ -364,7 +366,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Forwarded */}
-        <div className="glass-card p-3.5 sm:p-5 rounded-xl">
+        <div className="glass-card p-3.5 sm:p-5 rounded-2xl">
           <div className="flex items-center justify-between mb-2 sm:mb-3">
             <span className="text-[10px] sm:text-xs text-[var(--relay-text-dim)] uppercase tracking-wider font-medium">Relayed</span>
             <div className="w-7 h-7 rounded-lg bg-[var(--relay-accent)]/10 flex items-center justify-center text-[var(--relay-accent)] shrink-0">
@@ -399,10 +401,11 @@ export default function DashboardPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search aliases..."
-            className="w-full pl-10 pr-4 py-3 bg-[var(--relay-card)] border border-[var(--relay-border)] rounded-lg text-[var(--relay-text)] text-sm focus:border-[var(--relay-primary)] focus:ring-2 focus:ring-[var(--relay-primary)]/10 transition-smooth placeholder:text-[var(--relay-text-dim)]"
+            aria-label="Search aliases"
+            className="w-full pl-10 pr-4 py-3 bg-[var(--relay-card)] border border-[var(--relay-border)] rounded-xl text-[var(--relay-text)] text-sm focus:border-[var(--relay-primary)] focus:ring-2 focus:ring-[var(--relay-primary)]/10 transition-smooth placeholder:text-[var(--relay-text-dim)]"
           />
         </div>
-        <div className="flex gap-0.5 bg-[var(--relay-card)] border border-[var(--relay-border)] rounded-lg p-0.5 self-start">
+        <div className="flex gap-0.5 bg-[var(--relay-card)] border border-[var(--relay-border)] rounded-xl p-1 self-start">
           <button
             onClick={() => setStatusFilter("all")}
             className={`px-3.5 py-2 rounded-md text-sm font-medium transition-smooth ${
@@ -450,7 +453,7 @@ export default function DashboardPage() {
           <button
             key={cat.value}
             onClick={() => setCategoryFilter(cat.value)}
-            className={`px-3 py-2 rounded-md text-xs font-medium transition-smooth border whitespace-nowrap flex-shrink-0 ${
+            className={`px-3 py-2 rounded-full text-xs font-medium transition-smooth border whitespace-nowrap flex-shrink-0 ${
               categoryFilter === cat.value
                 ? "bg-[var(--relay-primary)]/8 border-[var(--relay-primary)]/20 text-[var(--relay-primary)]"
                 : "border-[var(--relay-border)] text-[var(--relay-text-dim)] hover:text-[var(--relay-text-muted)] hover:border-[var(--relay-text-dim)]"
@@ -462,9 +465,9 @@ export default function DashboardPage() {
       </div>
 
       {/* Alias List */}
-      <div className="flex flex-col gap-2.5">
+      <div className="flex flex-col gap-3">
         {aliases.length === 0 ? (
-          <div className="text-center py-20 glass-card rounded-xl">
+          <div className="text-center py-20 glass-card rounded-2xl">
             <div className="w-14 h-14 relay-gradient rounded-xl flex items-center justify-center text-white text-xl font-bold mx-auto mb-5 shadow-lg shadow-teal-500/20 animate-float">
               G
             </div>

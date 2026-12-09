@@ -120,36 +120,47 @@ export default function HomePage() {
           {/* Badge */}
           <div className="inline-flex items-center gap-2.5 bg-[var(--relay-primary)]/8 border border-[var(--relay-primary)]/20 text-[var(--relay-primary)] text-xs font-medium px-4 py-2 rounded-full mb-8 sm:mb-10 backdrop-blur-sm">
             <span className="w-1.5 h-1.5 bg-[var(--relay-success)] rounded-full animate-pulse-soft"></span>
-            Privacy-first email aliasing — powered by Cloudflare&apos;s edge network
+            Privacy-first email aliasing
+            <span className="hidden sm:inline -ml-1.5">— powered by Cloudflare&apos;s edge network</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold mb-6 sm:mb-8 leading-[1.1] tracking-tight">
+          <h1 className="text-[2.6rem] sm:text-6xl md:text-7xl lg:text-8xl font-extrabold mb-6 sm:mb-8 leading-[1.04] tracking-[-0.04em] text-balance">
             <span className="text-[var(--relay-text)]">Your Emails,</span>
             <br />
             <span className="relay-gradient-text">Invisible to the World</span>
           </h1>
 
-          <p className="text-sm sm:text-base md:text-lg text-[var(--relay-text-muted)] mb-10 sm:mb-14 max-w-xl mx-auto leading-relaxed px-2">
+          <p className="text-base md:text-lg text-[var(--relay-text-muted)] mb-10 sm:mb-12 max-w-xl mx-auto leading-relaxed px-2 text-pretty">
             Generate email aliases that forward to your real inbox. Protect your
             identity from spam, breaches, and tracking — all in one click.
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-8 sm:mb-10 px-4 sm:px-0">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-6 px-4 sm:px-0">
             <Link
               href="/dashboard"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[var(--relay-primary)] hover:bg-[var(--relay-primary-hover)] text-white font-semibold px-8 py-4 rounded-lg text-sm transition-smooth hover:-translate-y-0.5 btn-glow"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[var(--relay-primary)] hover:bg-[var(--relay-primary-hover)] text-white font-semibold px-8 py-4 rounded-xl text-sm transition-smooth hover:-translate-y-0.5 btn-glow"
             >
               Start For Free
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="transition-transform group-hover:translate-x-0.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </Link>
             <Link
               href="#how-it-works"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-[var(--relay-border)] hover:border-[var(--relay-primary)]/50 text-[var(--relay-text-muted)] hover:text-[var(--relay-text)] font-medium px-8 py-4 rounded-lg text-sm transition-smooth"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-[var(--relay-border)] bg-[var(--relay-surface)]/40 backdrop-blur-sm hover:border-[var(--relay-primary)]/50 text-[var(--relay-text-muted)] hover:text-[var(--relay-text)] font-medium px-8 py-4 rounded-xl text-sm transition-smooth"
             >
               See How It Works
             </Link>
           </div>
+
+          {/* Trust row */}
+          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[var(--relay-text-dim)] mb-10 sm:mb-12">
+            {["Free forever", "No credit card", "Open source"].map((item) => (
+              <li key={item} className="inline-flex items-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className="text-[var(--relay-success)]"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" /></svg>
+                {item}
+              </li>
+            ))}
+          </ul>
 
           {/* Product Hunt */}
           <div className="flex justify-center mb-14 sm:mb-20">
@@ -157,7 +168,7 @@ export default function HomePage() {
           </div>
 
           {/* Email demo visualization */}
-          <div className="inline-flex items-center gap-4 sm:gap-6 glass-card px-5 sm:px-8 py-5 sm:py-7 rounded-xl flex-col sm:flex-row justify-center animate-glow-pulse">
+          <div className="inline-flex items-center gap-4 sm:gap-6 glass-card px-5 sm:px-8 py-5 sm:py-7 rounded-2xl flex-col sm:flex-row justify-center animate-glow-pulse">
             <div className="text-center">
               <span className="text-[10px] text-[var(--relay-text-dim)] uppercase tracking-widest block mb-2.5 font-semibold">
                 Your real email
@@ -189,7 +200,7 @@ export default function HomePage() {
       <section className="px-6 md:px-10 lg:px-16 py-20 max-w-5xl mx-auto">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="stat-card glass-card p-6 rounded-xl text-center">
+            <div key={stat.label} className="stat-card glass-card p-6 rounded-2xl text-center">
               <div className="text-3xl md:text-4xl font-extrabold relay-gradient-text mb-1">{stat.value}</div>
               <div className="text-xs text-[var(--relay-text-muted)] uppercase tracking-wider font-medium">{stat.label}</div>
             </div>
@@ -202,7 +213,7 @@ export default function HomePage() {
         <p className="text-[10px] text-[var(--relay-text-dim)] uppercase tracking-[0.2em] font-semibold mb-8">Built with</p>
         <div className="flex flex-wrap items-center justify-center gap-10 text-[var(--relay-text-dim)]">
           {["Cloudflare Workers", "Cloudflare D1", "Next.js", "React 19", "Tailwind CSS", "Resend"].map((tech) => (
-            <span key={tech} className="text-base font-bold opacity-30 hover:opacity-60 transition-opacity">{tech}</span>
+            <span key={tech} className="text-base font-bold opacity-45 hover:opacity-80 transition-opacity">{tech}</span>
           ))}
         </div>
       </section>
@@ -210,8 +221,8 @@ export default function HomePage() {
       {/* Features */}
       <section id="features" className="px-6 md:px-10 lg:px-16 py-28 max-w-6xl mx-auto grid-pattern">
         <div className="text-center mb-20">
-          <div className="accent-line w-12 mx-auto mb-6"></div>
-          <h2 className="text-3xl md:text-5xl font-bold mb-5 tracking-tight">Why GhostRelay?</h2>
+          <span className="eyebrow mb-6">Features</span>
+          <h2 className="text-3xl md:text-5xl font-bold mb-5 tracking-[-0.03em] text-balance">Why GhostRelay?</h2>
           <p className="text-[var(--relay-text-muted)] max-w-md mx-auto text-base">
             The email privacy tool built for people who care about their data.
           </p>
@@ -220,10 +231,10 @@ export default function HomePage() {
           {features.map((feature) => (
             <div
               key={feature.title}
-              className="feature-card glass-card p-7 rounded-xl text-left group"
+              className="feature-card glass-card p-7 rounded-2xl text-left group"
             >
-              <div className="flex items-center justify-between mb-5">
-                <div className="w-11 h-11 rounded-lg bg-[var(--relay-primary)]/8 border border-[var(--relay-primary)]/15 flex items-center justify-center text-[var(--relay-primary)] group-hover:bg-[var(--relay-primary)]/15 transition-smooth">
+              <div className="flex items-center justify-between mb-6">
+                <div className="w-12 h-12 icon-tile">
                   {feature.icon}
                 </div>
                 <span className="badge-pill bg-[var(--relay-card-hover)] text-[var(--relay-text-dim)] border border-[var(--relay-border)]">
@@ -242,8 +253,8 @@ export default function HomePage() {
       {/* How It Works */}
       <section id="how-it-works" className="px-6 md:px-10 lg:px-16 py-28 max-w-5xl mx-auto">
         <div className="text-center mb-20">
-          <div className="accent-line w-12 mx-auto mb-6"></div>
-          <h2 className="text-3xl md:text-5xl font-bold mb-5 tracking-tight">Set Up in Minutes</h2>
+          <span className="eyebrow mb-6">How it works</span>
+          <h2 className="text-3xl md:text-5xl font-bold mb-5 tracking-[-0.03em] text-balance">Set Up in Minutes</h2>
           <p className="text-[var(--relay-text-muted)] text-base">
             Four steps to complete email privacy.
           </p>
@@ -254,7 +265,7 @@ export default function HomePage() {
               {index < steps.length - 1 && (
                 <div className="hidden lg:block absolute top-7 left-[65%] w-[70%] h-[1px] bg-gradient-to-r from-[var(--relay-primary)]/30 to-transparent"></div>
               )}
-              <div className="glass-card p-6 rounded-xl text-center h-full">
+              <div className="glass-card p-6 rounded-2xl text-center h-full">
                 <div className="w-14 h-14 relay-gradient rounded-xl flex items-center justify-center text-sm font-bold mx-auto mb-5 text-white shadow-lg shadow-teal-500/20">
                   {step.number}
                 </div>
@@ -271,13 +282,13 @@ export default function HomePage() {
       {/* Use Cases */}
       <section className="px-6 md:px-10 lg:px-16 py-28 max-w-6xl mx-auto">
         <div className="text-center mb-20">
-          <div className="accent-line w-12 mx-auto mb-6"></div>
-          <h2 className="text-3xl md:text-5xl font-bold mb-5 tracking-tight">Built for Real Scenarios</h2>
+          <span className="eyebrow mb-6">Use cases</span>
+          <h2 className="text-3xl md:text-5xl font-bold mb-5 tracking-[-0.03em] text-balance">Built for Real Scenarios</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {useCases.map((uc) => (
-            <div key={uc.title} className="glass-card p-7 rounded-xl">
-              <div className="w-11 h-11 rounded-lg bg-[var(--relay-primary)]/8 border border-[var(--relay-primary)]/15 flex items-center justify-center text-[var(--relay-primary)] mb-5">
+            <div key={uc.title} className="feature-card glass-card p-7 rounded-2xl group">
+              <div className="w-12 h-12 icon-tile mb-6">
                 {uc.icon}
               </div>
               <h3 className="text-base font-semibold mb-2 text-[var(--relay-text)]">{uc.title}</h3>
@@ -290,15 +301,17 @@ export default function HomePage() {
       {/* Free Forever */}
       <section id="pricing" className="px-6 md:px-10 lg:px-16 py-28 max-w-4xl mx-auto">
         <div className="text-center mb-14">
-          <div className="accent-line w-12 mx-auto mb-6"></div>
-          <h2 className="text-3xl md:text-5xl font-bold mb-5 tracking-tight">Simple Pricing. No Surprises.</h2>
+          <span className="eyebrow mb-6">Pricing</span>
+          <h2 className="text-3xl md:text-5xl font-bold mb-5 tracking-[-0.03em] text-balance">Simple Pricing. No Surprises.</h2>
           <p className="text-[var(--relay-text-muted)] text-base">
             Everything you need to protect your email privacy — included in one plan.
           </p>
         </div>
-        <div className="glass-card p-10 rounded-xl max-w-md mx-auto text-center relative overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-[2px] relay-gradient"></div>
-          <div className="text-5xl font-extrabold mb-2 text-[var(--relay-text)]">Free</div>
+        <div className="glass-card pricing-popular p-10 rounded-3xl max-w-md mx-auto text-center relative overflow-hidden">
+          <span className="badge-pill bg-[var(--relay-success)]/10 text-[var(--relay-success)] border border-[var(--relay-success)]/25 mb-5">
+            Free forever
+          </span>
+          <div className="text-6xl font-extrabold mb-2 text-[var(--relay-text)] tracking-[-0.04em]">$0</div>
           <p className="text-[var(--relay-text-dim)] text-sm mb-8 uppercase tracking-wider font-medium">no credit card required</p>
           <ul className="space-y-3 mb-10 text-left max-w-xs mx-auto">
             {["Up to 20 email aliases", "Unlimited forwarding", "Custom alias names", "Enable/disable anytime", "Privacy dashboard & analytics", "No third-party ads, no tracking"].map((item) => (
@@ -308,9 +321,9 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <Link href="/dashboard" className="inline-flex items-center gap-2 bg-[var(--relay-primary)] hover:bg-[var(--relay-primary-hover)] text-white font-semibold px-8 py-3.5 rounded-lg transition-smooth btn-glow text-sm">
+          <Link href="/dashboard" className="group w-full inline-flex items-center justify-center gap-2 bg-[var(--relay-primary)] hover:bg-[var(--relay-primary-hover)] text-white font-semibold px-8 py-3.5 rounded-xl transition-smooth btn-glow text-sm">
             Get Started Free
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="transition-transform group-hover:translate-x-0.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </Link>
         </div>
       </section>
@@ -318,8 +331,8 @@ export default function HomePage() {
       {/* FAQ */}
       <section className="px-6 md:px-10 lg:px-16 py-28 max-w-3xl mx-auto">
         <div className="text-center mb-14">
-          <div className="accent-line w-12 mx-auto mb-6"></div>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Frequently Asked Questions</h2>
+          <span className="eyebrow mb-6">FAQ</span>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.03em] text-balance">Frequently Asked Questions</h2>
         </div>
         <div className="space-y-3">
           {[
@@ -328,29 +341,37 @@ export default function HomePage() {
             { q: "What happens when I disable an alias?", a: "Emails sent to that alias are silently rejected. The sender gets a bounce. No emails reach your inbox." },
             { q: "How many aliases can I create?", a: "Every account gets up to 20 email aliases — completely free, no third-party ads, no tracking." },
             { q: "Which email providers work?", a: "All of them. Gmail, Outlook, Yahoo, ProtonMail, iCloud — any email address can receive forwarded emails." },
-          ].map((faq) => (
-            <div key={faq.q} className="glass-card p-6 rounded-xl">
-              <h3 className="font-semibold text-[var(--relay-text)] mb-2 text-sm">{faq.q}</h3>
-              <p className="text-[var(--relay-text-muted)] text-sm leading-relaxed">{faq.a}</p>
-            </div>
+          ].map((faq, index) => (
+            <details key={faq.q} className="faq-item glass-card rounded-2xl" open={index === 0}>
+              <summary className="flex items-center justify-between gap-4 px-6 py-5">
+                <h3 className="font-semibold text-[var(--relay-text)] text-sm sm:text-base">{faq.q}</h3>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="faq-chevron shrink-0 text-[var(--relay-text-dim)]"><polyline points="6 9 12 15 18 9" /></svg>
+              </summary>
+              <p className="text-[var(--relay-text-muted)] text-sm leading-relaxed px-6 pb-5 -mt-1">{faq.a}</p>
+            </details>
           ))}
         </div>
       </section>
 
       {/* CTA */}
-      <section className="text-center px-6 py-32 mesh-bg hero-glow relative">
-        <div className="relative z-10 max-w-2xl mx-auto">
-          <h2 className="text-3xl md:text-5xl font-bold mb-5 tracking-tight">Ready to Go Invisible?</h2>
-          <p className="text-[var(--relay-text-muted)] mb-10 max-w-md mx-auto text-base">
-            Keep your real email private. Takes 30 seconds to start.
-          </p>
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-2 bg-[var(--relay-primary)] hover:bg-[var(--relay-primary-hover)] text-white font-semibold px-8 py-4 rounded-lg text-sm transition-smooth hover:-translate-y-0.5 btn-glow"
-          >
-            Create Your First Alias
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </Link>
+      <section className="px-4 sm:px-6 py-16 sm:py-24">
+        {/* Outer element draws the gradient border; inner element owns the glow (both use ::before). */}
+        <div className="pricing-popular relative max-w-5xl mx-auto rounded-3xl">
+        <div className="rounded-3xl bg-[var(--relay-surface)] mesh-bg hero-glow text-center px-6 py-16 sm:py-24">
+          <div className="relative z-10 max-w-2xl mx-auto">
+            <h2 className="text-3xl md:text-5xl font-bold mb-5 tracking-[-0.03em] text-balance">Ready to Go Invisible?</h2>
+            <p className="text-[var(--relay-text-muted)] mb-10 max-w-md mx-auto text-base">
+              Keep your real email private. Takes 30 seconds to start.
+            </p>
+            <Link
+              href="/dashboard"
+              className="group inline-flex items-center gap-2 bg-[var(--relay-primary)] hover:bg-[var(--relay-primary-hover)] text-white font-semibold px-8 py-4 rounded-xl text-sm transition-smooth hover:-translate-y-0.5 btn-glow"
+            >
+              Create Your First Alias
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="transition-transform group-hover:translate-x-0.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </Link>
+          </div>
+        </div>
         </div>
       </section>
 
