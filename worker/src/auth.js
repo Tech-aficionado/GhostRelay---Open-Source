@@ -5,6 +5,7 @@
  */
 
 import { ensureCfDestination, isCfRoutingConfigured } from './cf-destinations.js';
+import { provisionFirebaseUser } from './firebase-user.js';
 
 const ACCESS_TOKEN_EXPIRY = 15 * 60 * 1000; // 15 minutes
 const REFRESH_TOKEN_EXPIRY = 30 * 24 * 60 * 60 * 1000; // 30 days
@@ -544,37 +545,11 @@ async function verifyFirebaseToken(token, env) {
 
         if (!valid) return null;
 
-        // Ensure user exists in our DB (auto-create for Firebase users)
-        const userId = payload.sub;
-        const email = payload.email || '';
-
-        const existing = await env.DB.prepare(
-            'SELECT id FROM users WHERE id = ?'
-        ).bind(userId).first();
-
-        if (!existing && email) {
-            // Auto-create user record for Firebase-authenticated users
-            try {
-                await env.DB.prepare(
-                    "INSERT OR IGNORE INTO users (id, email, password_hash, salt, created_at, last_login_at) VALUES (?, ?, 'firebase', 'firebase', ?, ?)"
-                ).bind(userId, email, new Date().toISOString(), new Date().toISOString()).run();
-            } catch {
-                // May already exist with a different ID but same email
-                const byEmail = await env.DB.prepare(
-                    'SELECT id FROM users WHERE email = ?'
-                ).bind(email).first();
-                if (byEmail) return byEmail.id;
-            }
-        } else if (existing) {
-            // Update last_login_at on each verification (throttled — only if older than 5 min)
-            try {
-                await env.DB.prepare(
-                    "UPDATE users SET last_login_at = ? WHERE id = ? AND (last_login_at IS NULL OR last_login_at < ?)"
-                ).bind(new Date().toISOString(), userId, new Date(Date.now() - 300000).toISOString()).run();
-            } catch { /* column might not exist yet */ }
-        }
-
-        return userId;
+        // One stored users row per inbox. Never return a Firebase uid that
+        // is not in the table — alias creation foreign-keys that id.
+        const linkedUserId = await provisionFirebaseUser(env, payload.sub, payload.email || '');
+        if (!linkedUserId) return null;
+        return linkedUserId;
     } catch (error) {
         console.error('Firebase token verification error:', error.message || error);
         return null;

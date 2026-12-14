@@ -130,7 +130,12 @@ export default function DashboardPage() {
               forceReLogin();
               return;
             }
-            showToast(err.message, "error");
+            showToast(
+              err.status >= 500
+                ? `Couldn't create the alias. Please try again.${err.ref ? ` Code ${err.ref}.` : ""}`
+                : err.message,
+              "error"
+            );
           } else {
             showToast("Failed to create alias", "error");
           }

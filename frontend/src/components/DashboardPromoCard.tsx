@@ -1,99 +1,149 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { PROMOS, promoHref, type Promo } from "@/lib/promos";
 
 const DISMISS_KEY = "ghostrelay.promo.dismissedAt";
 const DISMISS_DAYS = 30;
 const DAY_MS = 24 * 60 * 60 * 1000;
+const ROTATE_MS = 8000;
 
-interface PromoState {
-  promo: Promo | null;
-}
-
-/**
- * Pick today's promo, or none if the user dismissed the card recently.
- * Runs once on mount (the dashboard only renders on the client), reads only
- * localStorage, and sends nothing anywhere.
- */
-function initialState(): PromoState {
-  if (typeof window === "undefined" || PROMOS.length === 0) return { promo: null };
-
-  const now = Date.now();
+function dismissedRecently(): boolean {
+  if (typeof window === "undefined") return true;
   try {
     const dismissedAt = Number(window.localStorage.getItem(DISMISS_KEY));
-    if (dismissedAt && now - dismissedAt < DISMISS_DAYS * DAY_MS) return { promo: null };
+    return Boolean(dismissedAt) && Date.now() - dismissedAt < DISMISS_DAYS * DAY_MS;
   } catch {
-    // Storage blocked (private mode): show the card, dismissal just won't stick.
+    return false;
   }
-
-  // Rotate one project per day so the card stays small.
-  const index = Math.floor(now / DAY_MS) % PROMOS.length;
-  return { promo: PROMOS[index] };
 }
 
 /**
- * One small, dismissible promo card at the bottom of dashboard pages.
- * Dismissing hides it for 30 days on this browser.
+ * One promo at a time on dashboard pages, with every app reachable.
+ * Swipe or use the arrows. It also advances on its own until the reader takes over.
  */
 export default function DashboardPromoCard() {
-  const [{ promo }, setState] = useState<PromoState>(initialState);
+  const [hidden, setHidden] = useState(true);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const startX = useRef<number | null>(null);
 
-  if (!promo) return null;
+  useEffect(() => {
+    setHidden(dismissedRecently());
+  }, []);
+
+  useEffect(() => {
+    if (hidden || paused || PROMOS.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % PROMOS.length);
+    }, ROTATE_MS);
+    return () => window.clearInterval(timer);
+  }, [hidden, paused]);
+
+  if (hidden || PROMOS.length === 0) return null;
+
+  const promo: Promo = PROMOS[index % PROMOS.length];
+  const shot = promo.appIcon ?? promo.screenshot;
+
+  const go = (next: number) => {
+    setPaused(true);
+    setIndex((next + PROMOS.length) % PROMOS.length);
+  };
 
   const dismiss = () => {
     try {
       window.localStorage.setItem(DISMISS_KEY, String(Date.now()));
     } catch {
-      // Ignore: storage unavailable.
+      // Storage unavailable: hiding lasts for this view only.
     }
-    setState({ promo: null });
+    setHidden(true);
   };
 
   return (
     <aside
+      aria-roledescription="carousel"
       aria-label="From the maker of GhostRelay"
-      className="mt-10 glass-card rounded-2xl p-4 flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-3 border border-[var(--relay-border)]"
+      className="mt-10 glass-card rounded-2xl border border-[var(--relay-border)] overflow-hidden"
+      onTouchStart={(event) => {
+        startX.current = event.changedTouches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(event) => {
+        if (startX.current == null) return;
+        const delta = (event.changedTouches[0]?.clientX ?? startX.current) - startX.current;
+        startX.current = null;
+        if (delta > 40) go(index - 1);
+        else if (delta < -40) go(index + 1);
+      }}
     >
-      <div className="hidden sm:flex w-10 h-10 shrink-0 icon-tile">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d={promo.icon} />
-        </svg>
+      <div className="flex items-center gap-3 p-4">
+        <span className="relative w-14 h-14 shrink-0 rounded-xl overflow-hidden border border-[var(--relay-border)] bg-black">
+          <Image src={shot} alt="" fill sizes="56px" className="object-cover object-left-top" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[10px] uppercase tracking-wider font-semibold text-[var(--relay-text-dim)]">
+            From the maker · {index + 1} of {PROMOS.length}
+          </p>
+          <p className="text-sm font-semibold text-[var(--relay-text)] truncate">{promo.name}</p>
+          <p className="text-xs text-[var(--relay-text-muted)] line-clamp-2">{promo.tagline}</p>
+        </div>
+        <button
+          type="button"
+          onClick={dismiss}
+          aria-label="Hide these for 30 days"
+          className="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-[var(--relay-text-dim)] hover:text-[var(--relay-text)] hover:bg-[var(--relay-card-hover)]"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
       </div>
 
-      {/* On phones: text + close button share row one, the CTA wraps to row two. */}
-      <div className="flex-1 min-w-0 basis-[calc(100%-3rem)] sm:basis-auto">
-        <p className="text-[10px] uppercase tracking-wider font-semibold text-[var(--relay-text-dim)] mb-0.5">
-          From the maker of GhostRelay
-        </p>
-        <p className="text-sm text-[var(--relay-text)]">
-          <span className="font-semibold">{promo.name}</span>
-          <span className="text-[var(--relay-text-muted)]"> · {promo.tagline}</span>
-        </p>
+      <div className="flex items-center gap-2 px-4 pb-4">
+        <button
+          type="button"
+          onClick={() => go(index - 1)}
+          aria-label="Previous app"
+          className="w-9 h-9 rounded-xl border border-[var(--relay-border)] text-[var(--relay-text-muted)] hover:text-[var(--relay-text)]"
+        >
+          ‹
+        </button>
+        <a
+          href={promoHref(promo.baseUrl, "dashboard", promo.id)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 text-center text-xs font-semibold text-[var(--relay-primary)] border border-[var(--relay-primary)]/30 hover:bg-[var(--relay-primary)]/10 px-3 py-2.5 rounded-xl"
+        >
+          {promo.platform === "Android" ? "Get on Play" : "Open"}
+          <span className="sr-only"> {promo.name} (opens in a new tab)</span>
+        </a>
+        <button
+          type="button"
+          onClick={() => go(index + 1)}
+          aria-label="Next app"
+          className="w-9 h-9 rounded-xl border border-[var(--relay-border)] text-[var(--relay-text-muted)] hover:text-[var(--relay-text)]"
+        >
+          ›
+        </button>
       </div>
 
-      <a
-        href={promoHref(promo.baseUrl, "dashboard", promo.id)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="order-3 sm:order-none shrink-0 text-xs font-semibold text-[var(--relay-primary)] border border-[var(--relay-primary)]/30 hover:bg-[var(--relay-primary)]/10 px-3.5 py-2 rounded-xl transition-smooth whitespace-nowrap"
-      >
-        {promo.platform === "Android" ? "Get on Play" : "Open"}
-        <span className="sr-only"> {promo.name} (opens in a new tab)</span>
-      </a>
-
-      <button
-        type="button"
-        onClick={dismiss}
-        aria-label="Hide this for 30 days"
-        title="Hide for 30 days"
-        className="order-2 sm:order-none shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-[var(--relay-text-dim)] hover:text-[var(--relay-text)] hover:bg-[var(--relay-card-hover)] transition-smooth"
-      >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </button>
+      <div className="flex justify-center gap-1.5 pb-4" role="tablist" aria-label="Apps">
+        {PROMOS.map((item, itemIndex) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={itemIndex === index}
+            aria-label={item.name}
+            onClick={() => go(itemIndex)}
+            className={`h-1.5 rounded-full transition-all ${
+              itemIndex === index ? "w-5 bg-[var(--relay-primary)]" : "w-1.5 bg-[var(--relay-border)]"
+            }`}
+          />
+        ))}
+      </div>
     </aside>
   );
 }

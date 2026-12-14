@@ -18,6 +18,7 @@ import { handlePush } from './push.js';
 import { handleTwoFactor } from './two-factor.js';
 import { handleSecurity } from './security.js';
 import { handleSettings } from './settings.js';
+import { ensureSchema } from './schema.js';
 
 // Allowed frontend origins
 const ALLOWED_ORIGINS = [
@@ -107,6 +108,10 @@ export default {
         if (Math.random() < 0.01) cleanRateLimits();
 
         try {
+            // Repair missing columns before any handler reads or writes D1.
+            // Every isolate does this once; later requests reuse the result.
+            await ensureSchema(env);
+
             let response;
 
             if (path.startsWith('/api/security')) {
@@ -250,9 +255,16 @@ export default {
                 headers: newHeaders,
             });
         } catch (error) {
-            console.error('Worker error:', error);
+            const ref = crypto.randomUUID().slice(0, 8);
+            console.error(JSON.stringify({
+                level: 'error',
+                ref,
+                method: request.method,
+                path,
+                message: error?.message || String(error),
+            }));
             return Response.json(
-                { error: 'Internal server error' },
+                { error: "Couldn't finish that. Please try again.", ref },
                 { status: 500, headers: corsHeaders }
             );
         }

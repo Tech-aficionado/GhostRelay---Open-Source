@@ -16,10 +16,12 @@ interface ApiOptions {
 
 class ApiError extends Error {
   status: number;
-  constructor(message: string, status: number) {
+  ref?: string;
+  constructor(message: string, status: number, ref?: string) {
     super(message);
     this.name = "ApiError";
     this.status = status;
+    this.ref = ref;
   }
 }
 
@@ -77,9 +79,11 @@ async function apiRequest<T>(endpoint: string, options: ApiOptions = {}): Promis
   }
 
   if (!response.ok) {
+    const ref = typeof data.ref === "string" ? data.ref : undefined;
     throw new ApiError(
       (data.error as string) || `Request failed with status ${response.status}`,
-      response.status
+      response.status,
+      ref
     );
   }
 
