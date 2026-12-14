@@ -16,10 +16,11 @@ export default function Toast({ message, type }: ToastProps) {
 
   return (
     <div
-      className={`border ${styles} px-4 py-3 rounded-lg text-xs shadow-xl animate-slide-in text-[var(--relay-text)] flex items-center gap-2.5 backdrop-blur-xl`}
+      role={type === "error" ? "alert" : "status"}
+      className={`border ${styles} px-4 py-3 rounded-xl text-sm shadow-xl animate-slide-in text-[var(--relay-text)] flex items-start gap-2.5 backdrop-blur-xl`}
     >
-      {icon}
-      {message}
+      <span className="mt-0.5">{icon}</span>
+      <span className="leading-snug">{message}</span>
     </div>
   );
 }

@@ -49,10 +49,12 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
       {/* Mobile bottom nav */}
       <MobileNav bounceCount={bounceCount} />
 
-      {/* Toasts */}
-      <div className="fixed bottom-20 md:bottom-6 right-6 flex flex-col gap-2 z-50">
+      {/* Above sheets (z-1000) so an error is never hidden behind Create alias. */}
+      <div className="fixed top-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:left-auto sm:max-w-sm flex flex-col gap-2 z-[1200] pointer-events-none">
         {toasts.map((toast) => (
-          <Toast key={toast.id} message={toast.message} type={toast.type} />
+          <div key={toast.id} className="pointer-events-auto">
+            <Toast message={toast.message} type={toast.type} />
+          </div>
         ))}
       </div>
     </div>
